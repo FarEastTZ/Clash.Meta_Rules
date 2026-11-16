@@ -169,3 +169,4 @@ payload:
   - DOMAIN-SUFFIX,wetvinfo.com
   - IP-CIDR,150.109.28.51/32,no-resolve
   - DOMAIN,yt3.ggpht.com
+  - DOMAIN-SUFFIX,assrt.net

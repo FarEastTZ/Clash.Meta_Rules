@@ -20,7 +20,7 @@
 | `OPEN_MODE` | `auto`（默认） | 自动尝试打开 Flare。若页面仍在，可手动打开 Flare、继续访问 X 或复制干净链接。 |
 | `OPEN_MODE` | `button` | 显示同一组按钮，等你手动选择。适合会拦截自动跳转的内嵌浏览器。 |
 | `OPEN_MODE` | `redirect` | 直接返回 HTTP `302` 并交给浏览器处理。若浏览器拦截，可到模块设置切回 `auto` 或 `button`。 |
-| `OPEN_PROFILES` | `false`（默认）、`true` | 开启后也处理 X 个人主页。保留 `/home`、`/search`、`/login` 等站内入口。 |
+| `OPEN_PROFILES` | `true`（默认）、`false` | 默认也处理 X 个人主页。保留 `/home`、`/search`、`/login` 等站内入口。 |
 
 在 Egern 的模块设置里切换即可。如果用 YAML 管理主配置，可以给模块设置环境变量：
 
@@ -29,7 +29,7 @@ modules:
   - url: https://raw.githubusercontent.com/FarEastTZ/Clash.Meta_Rules/main/Egern/open-in-flare/open-in-flare.yaml
     env:
       OPEN_MODE: button
-      OPEN_PROFILES: "false"
+      OPEN_PROFILES: "true"
 ```
 
 ## 链接和网页回退

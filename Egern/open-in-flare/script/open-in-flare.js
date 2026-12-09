@@ -147,7 +147,8 @@ export default async function (ctx) {
   if (!url) return;
 
   const [, origin, path, query] = url;
-  const target = matchTarget(path, ctx.env?.OPEN_PROFILES === "true");
+  const openProfiles = (ctx.env?.OPEN_PROFILES ?? "true") === "true";
+  const target = matchTarget(path, openProfiles);
   if (!target) return;
 
   const params = query ? query.split("&") : [];

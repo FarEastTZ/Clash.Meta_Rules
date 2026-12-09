@@ -3,7 +3,7 @@ description: 将 X / Twitter 的帖子和图片链接交给 Flare，可切换自
 author: FarEastTZ
 homepage: https://github.com/FarEastTZ/Clash.Meta_Rules/tree/main/Egern/open-in-flare
 manual: https://github.com/FarEastTZ/Clash.Meta_Rules/blob/main/Egern/open-in-flare/README.md
-icon: arrow.up.forward.app
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/63/55/46/6355460b-29da-c096-bb3a-a277e5a02321/AppIcon-0-0-1x_U007epad-0-1-sRGB-85-220.png/100x100bb.jpg
 
 env_schema:
   OPEN_MODE:
@@ -13,15 +13,15 @@ env_schema:
     options: [auto, button, redirect]
   OPEN_PROFILES:
     name: 在 Flare 打开用户主页
-    description: 开启后也处理 x.com/用户名 这类主页链接。
-    default_value: "false"
+    description: 在 Flare 中打开 x.com/用户名 这类主页链接。
+    default_value: "true"
     options: ["true", "false"]
 
 scriptings:
   - http_request:
       name: Open X links in Flare
       match: '(?i)^https://(?:(?:www|mobile)\.)?(?:x|twitter)\.com(?::443)?/(?:[a-z0-9_]{1,15}(?:/status/[0-9]{1,20}(?:/(?:photo|video)/[1-9][0-9]{0,2})?)?|i/web/status/[0-9]{1,20}(?:/(?:photo|video)/[1-9][0-9]{0,2})?)/?(?:\?[^#]*)?$'
-      script_url: https://raw.githubusercontent.com/FarEastTZ/Clash.Meta_Rules/main/Egern/open-in-flare/script/open-in-flare.js
+      script_url: https://raw.githubusercontent.com/FarEastTZ/Clash.Meta_Rules/main/Egern/open-in-flare/script/open-in-flare.js?v=2
 
 mitm:
   hostnames:

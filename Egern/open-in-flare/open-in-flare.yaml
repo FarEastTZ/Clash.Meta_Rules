@@ -1,0 +1,33 @@
+name: Open in Flare
+description: 将 X / Twitter 的帖子和图片链接交给 Flare，可切换自动跳转或按钮模式。
+author: FarEastTZ
+homepage: https://github.com/FarEastTZ/Clash.Meta_Rules/tree/main/Egern/open-in-flare
+manual: https://github.com/FarEastTZ/Clash.Meta_Rules/blob/main/Egern/open-in-flare/README.md
+icon: arrow.up.forward.app
+
+env_schema:
+  OPEN_MODE:
+    name: 打开方式
+    description: auto 自动尝试并提供按钮，button 手动打开，redirect 直接返回 HTTP 302。
+    default_value: auto
+    options: [auto, button, redirect]
+  OPEN_PROFILES:
+    name: 在 Flare 打开用户主页
+    description: 开启后也处理 x.com/用户名 这类主页链接。
+    default_value: "false"
+    options: ["true", "false"]
+
+scriptings:
+  - http_request:
+      name: Open X links in Flare
+      match: '(?i)^https://(?:(?:www|mobile)\.)?(?:x|twitter)\.com(?::443)?/(?:[a-z0-9_]{1,15}(?:/status/[0-9]{1,20}(?:/(?:photo|video)/[1-9][0-9]{0,2})?)?|i/web/status/[0-9]{1,20}(?:/(?:photo|video)/[1-9][0-9]{0,2})?)/?(?:\?[^#]*)?$'
+      script_url: https://raw.githubusercontent.com/FarEastTZ/Clash.Meta_Rules/main/Egern/open-in-flare/script/open-in-flare.js
+
+mitm:
+  hostnames:
+    - x.com
+    - www.x.com
+    - mobile.x.com
+    - twitter.com
+    - www.twitter.com
+    - mobile.twitter.com
